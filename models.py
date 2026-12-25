@@ -78,6 +78,7 @@ class Member:
         # mark returned, remove from list, return item.late_fee(days_late)
         item.mark_returned()
         self.__borrowed.remove(item)
+        return item.late_fee(days_late)
         
     def borrowed_titles(self):
         return [item.title for item in self.__borrowed]

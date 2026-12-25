@@ -2,6 +2,8 @@
 from models import Book, Member, Magazine, DVD  # also import Magazine, DVD
 
 book = Book("Python 101", 1, "A. Rao")
+magazine = Magazine("Python 101", 1, "A. Rao")
+dvd = DVD("Python 101", 1, "A. Rao")
 # TODO: create one Magazine and one DVD
 
 
