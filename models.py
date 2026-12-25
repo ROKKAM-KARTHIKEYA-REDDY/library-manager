@@ -33,10 +33,10 @@ class Magazine(LibraryItem):#  class Magazine(LibraryItem): rate 1, extra field 
     def __init__(self, title, item_id,issue_number):
         super().__init__(title, item_id)
         self.issue_number=issue_number
-        def late_fee(self, days_late):
-            return days_late * self.DAILY_RATE
-        def describe(self):
-            return f"Magazine: {self.title}, (issue_number - {self.issue_number}), (ID {self.item_id})"
+    def late_fee(self, days_late):
+        return days_late * self.DAILY_RATE
+    def describe(self):
+        return f"Magazine: {self.title}, (issue_number - {self.issue_number}), (ID {self.item_id})"
 
 
 
@@ -47,10 +47,10 @@ class DVD(LibraryItem):
     def __init__(self, title, item_id,duration_minutes):
         super().__init__(title, item_id)
         self.duration_minutes=duration_minutes
-        def late_fee(self, days_late):
-            return days_late * self.DAILY_RATE
-        def describe(self):
-            return f"DVD: {self.title}, with duration of {self.duration_minutes} minutes, (ID {self.item_id})"
+    def late_fee(self, days_late):
+        return days_late * self.DAILY_RATE
+    def describe(self):
+        return f"DVD: {self.title}, with duration of {self.duration_minutes} minutes, (ID {self.item_id})"
 
 
 
@@ -61,12 +61,18 @@ class Member:
         self.max_items = max_items
         self.__borrowed = []                 # private list of items
     def borrow(self, item):
+        if item in self.__borrowed:
+            raise ValueError(
+                f"{self.name} has already borrowed {item.describe()}"
+            )
         # raise ValueError (with a message) if the item is not available
         if not item.is_available():
             raise ValueError(f"The item {item.describe()} is not available/out of stock")
         # raise ValueError (with a message) if the limit is reached
         if len(self.__borrowed)>= self.max_items:
-            raise ValueError(f"The borrow limit of {self.name}, (ID:{self.member_id}) is reached")
+            raise ValueError(
+                f"{self.name} has reached the borrow limit of {self.max_items} items"
+            )
         #mark the item borrowed and add it to the list
         item.mark_borrowed()
         self.__borrowed.append(item)

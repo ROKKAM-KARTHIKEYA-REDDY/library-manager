@@ -1,33 +1,45 @@
 # main.py
 from models import Book, Member, Magazine, DVD  # also import Magazine, DVD
 
-book = Book("Python 101", 1, "A. Rao")
-magazine = Magazine("Python 101", 1, "A. Rao")
-dvd = DVD("Python 101", 1, "A. Rao")
-# TODO: create one Magazine and one DVD
-
-
+book = Book("Python 101", 101, "A. Rao")
+magazine = Magazine("Python Monthly", 102, 1)
+dvd = DVD("Python Basics", 103, 45)
+fourth_book = Book("Python Advanced", 104, "A. Rao")
 
 alice = Member("Alice", 101)
-bob = Member("Bob", 102, max_items=1)
-print(Book("Python 101", 1, "A. Rao").describe())
-# LibraryItem("x", 1)
-# 1. Borrowing with error handling
+bob = Member("Bob", 102)
+
 try:
     alice.borrow(book)
     print("Alice borrowed:", book.describe())
-    bob.borrow(book)  # should fail: already borrowed
+    alice.borrow(book)
 except ValueError as e:
-    print("Could not borrow:", e)
-# 2. TODO: trigger the borrow-limit error and the not-borrowed error, catching each
-# 3. Polymorphism: one loop, no type checks
+    print("Could not borrow item:", e)
 
+try:
+    bob.borrow(book) # should fail : book is already bought by alice
+    print("bob borrowed:", bob.describe())
+except ValueError as e:
+    print("Could not borrow item:", e)
 
-items = [book]  # TODO: add the magazine and the DVD
+try:
+    alice.borrow(magazine)
+    print("Alice borrowed:", magazine.describe())
+    alice.borrow(dvd)
+    print("Alice borrowed:", dvd.describe())
+    alice.borrow(fourth_book)
+except ValueError as e:
+    print("Could not borrow item:", e)
 
+try:
+    late_fee = alice.return_item(book, days_late=3)
+    print("Alice returned the book; late fee: Rs", late_fee)
+    bob.return_item(book)
+except ValueError as e:
+    print("Could not return item:", e)
 
-
+items = [book, magazine, dvd]
 for item in items:
     print(item.describe(), "-> late fee for 3 days: Rs", item.late_fee(3))
-# 4. Class attribute shared by all objects
+
 print("Total items created:", Book.total_items)
