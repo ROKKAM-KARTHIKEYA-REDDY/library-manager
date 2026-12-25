@@ -80,7 +80,10 @@ class Member:
     def return_item(self, item, days_late=0):
         # raise ValueError (with a message) if the item is not in the list
         if item not in self.__borrowed:
-            raise ValueError(f"The item - {item.describe()}, is not borrowed by the member {self.name}, (ID:{self.member_id}")
+            raise ValueError(
+                f"The item {item.describe()} is not borrowed by "
+                f"{self.name} (ID: {self.member_id})"
+            )
         # mark returned, remove from list, return item.late_fee(days_late)
         item.mark_returned()
         self.__borrowed.remove(item)

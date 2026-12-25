@@ -10,6 +10,12 @@ alice = Member("Alice", 101)
 bob = Member("Bob", 102)
 
 try:
+    print(book.__available)
+except AttributeError as e:
+    print("Cannot read book.__available directly:", e)
+print("Book available via is_available():", book.is_available())
+
+try:
     alice.borrow(book)
     print("Alice borrowed:", book.describe())
     alice.borrow(book)
@@ -17,8 +23,8 @@ except ValueError as e:
     print("Could not borrow item:", e)
 
 try:
-    bob.borrow(book) # should fail : book is already bought by alice
-    print("bob borrowed:", bob.describe())
+    bob.borrow(book)
+    print("Bob borrowed:", book.describe())
 except ValueError as e:
     print("Could not borrow item:", e)
 
