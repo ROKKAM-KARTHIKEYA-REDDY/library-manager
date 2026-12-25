@@ -11,37 +11,73 @@ class LibraryItem(ABC):
     def is_available(self):
         return self.__available
     def mark_borrowed(self):
-        pass  # TODO: set __available to False
+        self.__available=False
     def mark_returned(self):
-        pass  # TODO: set __available to True
+        self.__available=True
     @abstractmethod
     def late_fee(self, days_late):
         pass  # every child class must implement this
 class Book(LibraryItem):
     DAILY_RATE = 2
-    def init(self, title, item_id, author):
+    def __init__(self, title, item_id, author):
         super().__init__(title, item_id)
         self.author = author
     def late_fee(self, days_late):
         return days_late * self.DAILY_RATE
     def describe(self):
         return f"Book: {self.title} by {self.author} (ID {self.item_id})"
-# TODO: class Magazine(LibraryItem): rate 1, extra field issue_number
-# TODO: class DVD(LibraryItem): rate 5, extra field duration_minutes
+
+
+class Magazine(LibraryItem):#  class Magazine(LibraryItem): rate 1, extra field issue_number
+    DAILY_RATE = 1
+    def __init__(self, title, item_id,issue_number):
+        super().__init__(title, item_id)
+        self.issue_number=issue_number
+        def late_fee(self, days_late):
+            return days_late * self.DAILY_RATE
+        def describe(self):
+            return f"Magazine: {self.title}, (issue_number - {self.issue_number}), (ID {self.item_id})"
+
+
+
+        
+# class DVD(LibraryItem): rate 5, extra field duration_minutes
+class DVD(LibraryItem):
+    DAILY_RATE = 5
+    def __init__(self, title, item_id,duration_minutes):
+        super().__init__(title, item_id)
+        self.duration_minutes=duration_minutes
+        def late_fee(self, days_late):
+            return days_late * self.DAILY_RATE
+        def describe(self):
+            return f"DVD: {self.title}, with duration of {self.duration_minutes} minutes, (ID {self.item_id})"
+
+
+
 class Member:
-    def init(self, name, member_id, max_items=3):
+    def __init__(self, name, member_id, max_items=3):
         self.name = name
         self.member_id = member_id
         self.max_items = max_items
         self.__borrowed = []                 # private list of items
     def borrow(self, item):
-        # TODO: raise ValueError (with a message) if the item is not available
-        # TODO: raise ValueError (with a message) if the limit is reached
-        # TODO: mark the item borrowed and add it to the list
-        pass
+        # raise ValueError (with a message) if the item is not available
+        if not item.is_available():
+            raise ValueError(f"The item {item.describe()} is not available/out of stock")
+        # raise ValueError (with a message) if the limit is reached
+        if len(self.__borrowed)>= self.max_items:
+            raise ValueError(f"The borrow limit of {self.name}, (ID:{self.member_id}) is reached")
+        #mark the item borrowed and add it to the list
+        item.mark_borrowed()
+        self.__borrowed.append(item)
+        
     def return_item(self, item, days_late=0):
-        # TODO: raise ValueError (with a message) if the item is not in the list
-        # TODO: mark returned, remove from list, return item.late_fee(days_late)
-        pass
+        # raise ValueError (with a message) if the item is not in the list
+        if item not in self.__borrowed:
+            raise ValueError(f"The item - {item.describe()}, is not borrowed by the member {self.name}, (ID:{self.member_id}")
+        # mark returned, remove from list, return item.late_fee(days_late)
+        item.mark_returned()
+        self.__borrowed.remove(item)
+        
     def borrowed_titles(self):
         return [item.title for item in self.__borrowed]

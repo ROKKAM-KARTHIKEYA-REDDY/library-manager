@@ -1,5 +1,5 @@
 # main.py
-from models import Book, Member  # TODO: also import Magazine, DVD
+from models import Book, Member, Magazine, DVD  # also import Magazine, DVD
 
 book = Book("Python 101", 1, "A. Rao")
 # TODO: create one Magazine and one DVD
@@ -8,6 +8,8 @@ book = Book("Python 101", 1, "A. Rao")
 
 alice = Member("Alice", 101)
 bob = Member("Bob", 102, max_items=1)
+print(Book("Python 101", 1, "A. Rao").describe())
+# LibraryItem("x", 1)
 # 1. Borrowing with error handling
 try:
     alice.borrow(book)
